@@ -1,0 +1,26 @@
+{
+    "image_size": 224,
+    "class_names": [
+        "Pepper__bell___Bacterial_spot",
+        "Pepper__bell___healthy",
+        "Potato___Early_blight",
+        "Potato___Late_blight",
+        "Potato___healthy",
+        "Tomato_Bacterial_spot",
+        "Tomato_Early_blight",
+        "Tomato_Late_blight",
+        "Tomato_Leaf_Mold",
+        "Tomato_Septoria_leaf_spot",
+        "Tomato_Spider_mites_Two_spotted_spider_mite",
+        "Tomato__Target_Spot",
+        "Tomato__Tomato_YellowLeaf__Curl_Virus",
+        "Tomato__Tomato_mosaic_virus",
+        "Tomato_healthy"
+    ],
+    "num_classes": 15,
+    "architecture": "MobileNetV2",
+    "training_dataset": "PlantVillage",
+    "test_accuracy": 0.9488856792449951,
+    "test_images": 4128,
+    "limitations": "Trained on 15 PlantVillage classes covering pepper, potato and tomato. Predictions on field images may differ."
+}
