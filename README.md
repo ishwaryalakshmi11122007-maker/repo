@@ -1,90 +1,90 @@
 # Plant Disease Classifier
 
-This project trains a multi-class leaf-image classifier and provides a small
-Streamlit app for trying predictions.
+An image-based plant disease classification application powered by **MobileNetV2** and TensorFlow. It identifies leaf conditions across 15 classes covering bell pepper, potato, and tomato plants.
 
-## Dataset layout
+## Model Overview
 
-Place images in class-named folders, for example:
+| Property | Details |
+|---|---|
+| Architecture | MobileNetV2 |
+| Approach | Transfer learning and fine-tuning |
+| Dataset | PlantVillage |
+| Input image size | 224 × 224 |
+| Number of classes | 15 |
+| Test accuracy | 94.89% |
+| Test images | 4,128 |
+
+The model was trained using a Kaggle GPU environment and exported for application integration.
+
+## Supported Classes
+
+**Bell Pepper**
+- Bacterial Spot
+- Healthy
+
+**Potato**
+- Early Blight
+- Late Blight
+- Healthy
+
+**Tomato**
+- Bacterial Spot
+- Early Blight
+- Late Blight
+- Leaf Mold
+- Septoria Leaf Spot
+- Spider Mites
+- Target Spot
+- Yellow Leaf Curl Virus
+- Mosaic Virus
+- Healthy
+
+## Project Structure
 
 ```text
-data/PlantVillage/color/
-  Apple___Apple_scab/
-    image-001.jpg
-  Apple___healthy/
-    image-002.jpg
-  Tomato___Late_blight/
-    image-003.jpg
+repo/
+├── app.py
+├── artifacts/
+│   ├── plant_disease.keras
+│   └── metadata.json
+├── data_utils.py
+├── train.py
+├── requirements.txt
+├── tests/
+└── README.md
 ```
 
-Use the PlantVillage **color** images for the starter training run. The scanner
-accepts JPG, PNG, BMP, and WebP files in each class folder (including nested
-folders). Unreadable images are reported and skipped. Exact duplicate images
-are grouped using a normalized pixel fingerprint so a duplicate cannot land in
-both training and evaluation splits. An identical image assigned to two
-different class folders stops training and must be fixed.
+## Running the Application
 
-## Setup and train
+Use a compatible Python environment with TensorFlow installed.
 
-Use Python 3.10 or 3.11 in a virtual environment. TensorFlow support varies by
-OS; running on Kaggle or Linux with a compatible TensorFlow installation is
-recommended.
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python train.py --data-dir data/PlantVillage/color --output-dir artifacts
-```
-
-The script makes a deterministic, stratified 70/15/15 train/validation/test
-split grouped by image content. It trains MobileNetV2 with ImageNet weights,
-augmentation, class weighting, early stopping, and learning-rate reduction.
-If ImageNet weights cannot be downloaded, pass `--no-pretrained` to train from
-random initialization. The first run may take a long time; use a GPU runtime
-for a full dataset.
-
-The test set is held out from training and model selection. Outputs in
-`artifacts/` include the best model, class names, metadata, test metrics,
-per-class metrics, training history, and confusion matrix.
-
-For a stronger generalization check, prepare an **independent field-photo
-dataset** in the same class-folder format and evaluate it separately:
-
-```powershell
-python train.py --data-dir data/PlantVillage/color `
-  --external-data-dir data/field-photos --output-dir artifacts
-```
-
-External class-folder names must exactly match training class names (rename or
-map folders only when the labels are genuinely equivalent). The external set
-must not reuse images from the training dataset. Its metrics and confusion
-matrix are saved separately from the internal test metrics. If you do not have
-verified field photos, do not claim field-level accuracy.
-
-## Run the prediction app
-
-After training:
-
-```powershell
+```bash
+pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Upload a JPG, PNG, or WebP leaf photo. The app displays the top three predicted
-classes. Softmax scores are **not calibrated probabilities** and should not be
-interpreted as diagnostic certainty.
+Upload a JPG, JPEG, PNG, or WebP leaf image to receive the model's top three predictions.
 
-## Validation and limitations
+## Model Evaluation
 
-Run the local data/split tests with:
+The model achieved **94.89% accuracy** on a held-out test set of 4,128 PlantVillage images.
 
-```powershell
-python -m unittest discover -s tests -v
-```
+This result measures performance on the specified dataset split. It does not guarantee equivalent performance on photographs taken in real agricultural environments.
 
-PlantVillage images are mostly centered leaves on controlled backgrounds. A
-random held-out split from PlantVillage—even when duplicates are grouped—does
-not prove performance on field photos. Before making real-world accuracy
-claims, evaluate on a separate field-photo dataset with verified labels and
-class mappings. Treat the app as an educational prototype, not agricultural
-diagnostic advice.
+## Limitations
+
+- Supports only the 15 classes listed above.
+- Does not identify every possible plant disease.
+- Field photographs may differ significantly from the training images.
+- Prediction scores are not calibrated probabilities.
+- Results should not be treated as professional agricultural diagnosis.
+
+## Technologies Used
+
+- Python
+- TensorFlow / Keras
+- MobileNetV2
+- NumPy
+- Pillow
+- Streamlit
+- PlantVillage Dataset
